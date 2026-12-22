@@ -1,0 +1,73 @@
+{
+    "name": "dept-of-scrapyard-robotics/apds9930",
+    "description": "Read the APDS-9930 ambient light and proximity sensor over I2C with scrapyard-io: lux, proximity, and window interrupts on its INT pin by poll, wait or event loop.",
+    "type": "library",
+    "version": "0.12.0",
+    "keywords": [
+        "apds9930",
+        "ambient-light",
+        "lux",
+        "proximity",
+        "i2c",
+        "scrapyard-io"
+    ],
+    "license": "MIT",
+    "homepage": "https://dosr.projectsaturnstudios.com",
+    "authors": [
+        {
+            "name": "Angel Gonzalez",
+            "email": "angel@projectsaturnstudios.com"
+        }
+    ],
+    "require": {
+        "php": "~8.4.27||^8.5.12",
+        "gpio/contracts": "^0.12.0",
+        "gpio/integrated-circuits": "^0.12.0",
+        "gpio/nuts-and-bolts": "^0.12.0",
+        "venusian-voyager/contracts": "^0.12.0",
+        "venusian-voyager/nuts-and-bolts": "^0.12.0",
+        "venusian-voyager/vessel": "^0.12.0"
+    },
+    "require-dev": {
+        "gpio/digital": "^0.12.0",
+        "gpio/i2c": "^0.12.0",
+        "pestphp/pest": "^5",
+        "venusian-voyager/config": "^0.12.0",
+        "venusian-voyager/io-pools": "^0.12.0"
+    },
+    "suggest": {
+        "gpio/digital": "^0.12.0 - the INT pin",
+        "gpio/i2c": "^0.12.0 - I2C connections for APDS9930Transport",
+        "microscrap/scrapyard-ftdi": "^0.12.0 - the ftdi driver: I2C and pins on an FT232H and its kin",
+        "microscrap/scrapyard-linux": "^0.12.0 - the native driver: i2c-dev and GPIO lines on Linux",
+        "venusian-voyager/io-pools": "^0.12.0 - the event loop interrupts()->attach() puts the dispatcher on"
+    },
+    "autoload": {
+        "psr-4": {
+            "DeptOfScrapyardRobotics\\Sensors\\APDS9930\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "DeptOfScrapyardRobotics\\Sensors\\APDS9930\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "0.12.x-dev"
+        },
+        "venusian": {
+            "providers": [
+                "DeptOfScrapyardRobotics\\Sensors\\APDS9930\\Providers\\APDS9930ServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
